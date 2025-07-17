@@ -133,16 +133,6 @@ function App() {
                   {formatNumber(Math.round(coverageData.designSystemArea))} px²
                 </span>
               </div>
-
-              <div className="detail-item">
-                <span className="detail-label">디자인 시스템 요소 수</span>
-                <span className="detail-value">{coverageData.designSystemNodeCount}개</span>
-              </div>
-
-              <div className="detail-item">
-                <span className="detail-label">일반 요소 수</span>
-                <span className="detail-value">{coverageData.nonDesignSystemNodeCount}개</span>
-              </div>
             </div>
 
             <div className="legend">
