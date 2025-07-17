@@ -2,8 +2,8 @@
 // 디자인 시스템 커버리지 계산
 
 import { CoverageResultMessage, PluginMessage, UIMessage } from "../src/types";
-import { calculateCoverage } from "../src/utils/coverageAnalysis";
-import { highlightElements, removeHighlights } from "../src/utils/highlightUtils";
+import { calculateCoverage } from "../src/utils/coverage-analysis";
+import { highlightElements, removeHighlights } from "../src/utils/highlight";
 
 // 메인 플러그인 로직
 figma.showUI(__html__, {

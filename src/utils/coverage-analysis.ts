@@ -3,7 +3,7 @@ import {
   isDesignSystemElement,
   extractDesignSystemElement,
   extractNonDesignSystemElement,
-} from "./nodeUtils";
+} from "./node";
 
 // 재귀적으로 디자인 시스템 요소들을 찾는 함수
 export function analyzeNode(

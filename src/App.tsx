@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { DesignSystemElement, NonDesignSystemElement, FrameInfo } from "./types";
-import { Minimap } from "./components/Minimap";
+import { Minimap } from "./components/minimap";
 import "./App.css";
 
 interface CoverageData {
