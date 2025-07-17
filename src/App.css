@@ -237,8 +237,8 @@
   color: #555;
 }
 
-/* 요소 목록 스타일 */
-.element-details {
+/* 미니맵 스타일 */
+.minimap-container {
   background-color: white;
   border-radius: 8px;
   padding: 20px;
@@ -246,51 +246,60 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-.element-details h3 {
+.minimap-container h3 {
   margin: 0 0 16px 0;
   font-size: 16px;
   font-weight: 600;
   color: #333;
 }
 
-.element-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.minimap-canvas {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  display: block;
+  margin: 0 auto;
+  background-color: white;
+  max-width: 100%;
+  height: auto;
 }
 
-.element-item {
+.minimap-legend {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.minimap-legend-item {
+  display: flex;
   align-items: center;
-  padding: 12px;
-  background-color: #f8f9fa;
-  border-radius: 6px;
-  border-left: 3px solid #0066cc;
-}
-
-.element-name {
-  font-size: 14px;
-  font-weight: 500;
-  color: #333;
-  flex: 1;
-  margin-right: 12px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.element-info {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 2px;
+  gap: 6px;
   font-size: 12px;
   color: #666;
+  min-width: 0;
 }
 
-.element-info span {
-  white-space: nowrap;
+.minimap-legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.minimap-legend-color.design-system {
+  background-color: #0066cc;
+}
+
+.minimap-legend-color.top-level-frame {
+  background-color: #f0f0f5;
+}
+
+.minimap-legend-color.sub-frame {
+  background-color: #cdced6;
+}
+
+.minimap-legend-color.non-design-element {
+  background-color: #8c8f9f;
 }
 
 /* 반응형 디자인 */

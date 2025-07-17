@@ -13,7 +13,16 @@ export interface CoverageResultMessage {
     nonDesignSystemNodeCount: number;
     designSystemElements: DesignSystemElement[];
     nonDesignSystemElements: NonDesignSystemElement[];
+    frameInfo: FrameInfo;
   };
+}
+
+// 프레임 정보
+export interface FrameInfo {
+  width: number;
+  height: number;
+  x: number;
+  y: number;
 }
 
 // 디자인 시스템 요소 정보
@@ -37,6 +46,8 @@ export interface NonDesignSystemElement {
   area: number;
   x: number;
   y: number;
+  isFrame: boolean;
+  isTopLevelFrame: boolean;
 }
 
 export interface ErrorMessage {
