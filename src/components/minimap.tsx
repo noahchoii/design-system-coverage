@@ -92,7 +92,7 @@ export function Minimap({
               ctx.fillStyle = "#cdced6"; // 하위 프레임: 중간 회색
             }
           } else {
-            ctx.fillStyle = "#8c8f9f"; // 비디자인 시스템 일반 요소: 진한 회색
+            ctx.fillStyle = "#FFB2B2"; // 비디자인 시스템 일반 요소: 진한 회색
           }
         }
 

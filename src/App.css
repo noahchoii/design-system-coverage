@@ -187,15 +187,15 @@
   height: 16px;
   border-radius: 3px;
   margin-right: 8px;
-  opacity: 0.7;
 }
 
 .legend-color.design-system {
-  background-color: #0066cc;
+  background-color: #7dbeff;
 }
 
 .legend-color.non-design-system {
-  background-color: #dc3545;
+  background-color: #ffb2b2;
+  opacity: 1;
 }
 
 .instructions {
@@ -287,7 +287,7 @@
 }
 
 .minimap-legend-color.design-system {
-  background-color: #0066cc;
+  background-color: #7dbeff;
 }
 
 .minimap-legend-color.top-level-frame {
@@ -299,7 +299,7 @@
 }
 
 .minimap-legend-color.non-design-element {
-  background-color: #8c8f9f;
+  background-color: #ffb2b2;
 }
 
 /* 반응형 디자인 */
