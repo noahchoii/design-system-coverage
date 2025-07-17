@@ -24,7 +24,7 @@ export function Minimap({
 
     // 캔버스 크기를 프레임 비율에 맞게 동적으로 계산
     const maxWidth = 300;
-    const maxHeight = 250;
+    const maxHeight = 999999;
     const frameRatio = frameInfo.width / frameInfo.height;
 
     let canvasWidth: number;
@@ -84,7 +84,7 @@ export function Minimap({
       ) {
         // 색상 결정
         if (isDesignSystem) {
-          ctx.fillStyle = '#0066cc'; // 디자인 시스템: 파란색
+          ctx.fillStyle = '#5E8FFC'; // 디자인 시스템: 파란색
         } else {
           const nonDesignElement = element as NonDesignSystemElement;
           if (nonDesignElement.isFrame) {
@@ -94,7 +94,7 @@ export function Minimap({
               ctx.fillStyle = '#cdced6'; // 하위 프레임: 중간 회색
             }
           } else {
-            ctx.fillStyle = '#FFB2B2'; // 비디자인 시스템 일반 요소: 진한 회색
+            ctx.fillStyle = '#FF9295'; // 비디자인 시스템 일반 요소: 진한 회색
           }
         }
 
@@ -122,19 +122,11 @@ export function Minimap({
       />
       <div className="mt-3 flex flex-wrap justify-center gap-3">
         <div className="flex min-w-0 items-center gap-1.5 text-gray-600 text-xs">
-          <span className="h-3 w-3 rounded-sm bg-blue-600" />
+          <span className="h-3 w-3 rounded-sm bg-blue-600 opacity-70" />
           <span>디자인 시스템</span>
         </div>
         <div className="flex min-w-0 items-center gap-1.5 text-gray-600 text-xs">
-          <span className="h-3 w-3 rounded-sm bg-gray-100" />
-          <span>최상위 프레임</span>
-        </div>
-        <div className="flex min-w-0 items-center gap-1.5 text-gray-600 text-xs">
-          <span className="h-3 w-3 rounded-sm bg-lime-400" />
-          <span>하위 프레임</span>
-        </div>
-        <div className="flex min-w-0 items-center gap-1.5 text-gray-600 text-xs">
-          <span className="h-3 w-3 rounded-sm bg-pink-300" />
+          <span className="h-3 w-3 rounded-sm bg-red-400 opacity-70" />
           <span>일반 요소</span>
         </div>
       </div>

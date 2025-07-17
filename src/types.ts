@@ -6,18 +6,17 @@ export interface PluginMessage {
 export interface CoverageResultMessage {
   type: 'coverage-result';
   data: {
-    totalArea: number;
-    designSystemArea: number;
-    coverage: number;
-    designSystemNodeCount: number;
-    nonDesignSystemNodeCount: number;
+    // 요소 개수 기반 데이터
+    totalElementCount: number;
+    designSystemElementCount: number;
+    nonDesignSystemElementCount: number;
+    elementBasedCoverage: number;
+
     designSystemElements: DesignSystemElement[];
     nonDesignSystemElements: NonDesignSystemElement[];
     frameInfo: FrameInfo;
   };
-}
-
-// 프레임 정보
+} // 프레임 정보
 export interface FrameInfo {
   width: number;
   height: number;
@@ -31,7 +30,6 @@ export interface DesignSystemElement {
   name: string;
   width: number;
   height: number;
-  area: number;
   x: number;
   y: number;
   children?: DesignSystemElement[];
@@ -43,7 +41,6 @@ export interface NonDesignSystemElement {
   name: string;
   width: number;
   height: number;
-  area: number;
   x: number;
   y: number;
   isFrame: boolean;

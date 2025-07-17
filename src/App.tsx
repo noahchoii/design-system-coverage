@@ -5,16 +5,16 @@ import type { DesignSystemElement, FrameInfo, NonDesignSystemElement } from './t
 import './global.css';
 
 interface CoverageData {
-  totalArea: number;
-  designSystemArea: number;
-  coverage: number;
-  designSystemNodeCount: number;
-  nonDesignSystemNodeCount: number;
+  // 요소 개수 기반 데이터
+  totalElementCount: number;
+  designSystemElementCount: number;
+  nonDesignSystemElementCount: number;
+  elementBasedCoverage: number;
+
   designSystemElements: DesignSystemElement[];
   nonDesignSystemElements: NonDesignSystemElement[];
   frameInfo: FrameInfo;
 }
-
 function App() {
   const [coverageData, setCoverageData] = useState<CoverageData | null>(null);
   const [isCalculating, setIsCalculating] = useState(false);
@@ -73,10 +73,6 @@ function App() {
     setIsHighlighted(!isHighlighted);
   };
 
-  const formatNumber = (num: number): string => {
-    return num.toLocaleString('ko-KR');
-  };
-
   return (
     <div className="min-h-screen p-5">
       <header className="mb-8 text-center">
@@ -117,45 +113,45 @@ function App() {
             <div className="mb-6 text-center">
               <div className="mb-4 flex flex-col items-center">
                 <span className="font-bold text-4xl text-blue-600 leading-none">
-                  {coverageData.coverage.toFixed(1)}%
+                  {coverageData.elementBasedCoverage.toFixed(1)}%
                 </span>
-                <span className="mt-1 text-gray-600 text-sm">커버리지</span>
+                <span className="mt-1 text-gray-600 text-sm">Coverage</span>
               </div>
 
               <div className="h-2 w-full overflow-hidden rounded-full bg-gray-200">
                 <div
                   className="coverage-fill h-full"
-                  style={{ width: `${coverageData.coverage}%` }}
+                  style={{ width: `${coverageData.elementBasedCoverage}%` }}
                 />
               </div>
             </div>
 
             <div className="mb-5 border-gray-200 border-t pt-5">
               <div className="flex items-center justify-between border-gray-100 border-b py-2">
-                <span className="text-gray-600 text-sm">전체 영역</span>
+                <span className="text-gray-600 text-sm">전체 요소 수</span>
                 <span className="font-semibold text-gray-900 text-sm">
-                  {formatNumber(Math.round(coverageData.totalArea))} px²
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between border-gray-100 border-b py-2">
-                <span className="text-gray-600 text-sm">디자인 시스템 영역</span>
-                <span className="font-semibold text-gray-900 text-sm">
-                  {formatNumber(Math.round(coverageData.designSystemArea))} px²
+                  {coverageData.totalElementCount}개
                 </span>
               </div>
 
               <div className="flex items-center justify-between border-gray-100 border-b py-2">
                 <span className="text-gray-600 text-sm">디자인 시스템 요소 수</span>
                 <span className="font-semibold text-gray-900 text-sm">
-                  {coverageData.designSystemNodeCount}개
+                  {coverageData.designSystemElementCount}개
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between border-gray-100 border-b py-2">
+                <span className="text-gray-600 text-sm">일반 요소 수</span>
+                <span className="font-semibold text-gray-900 text-sm">
+                  {coverageData.nonDesignSystemElementCount}개
                 </span>
               </div>
 
               <div className="flex items-center justify-between py-2">
-                <span className="text-gray-600 text-sm">일반 요소 수</span>
+                <span className="text-gray-600 text-sm">Coverage</span>
                 <span className="font-semibold text-gray-900 text-sm">
-                  {coverageData.nonDesignSystemNodeCount}개
+                  {coverageData.elementBasedCoverage.toFixed(1)}%
                 </span>
               </div>
             </div>
@@ -166,7 +162,7 @@ function App() {
                 <span>디자인 시스템 요소 (💙)</span>
               </div>
               <div className="flex items-center text-gray-600 text-xs">
-                <div className="mr-2 h-4 w-4 rounded-sm bg-red-600 opacity-70" />
+                <div className="mr-2 h-4 w-4 rounded-sm bg-red-400 opacity-70" />
                 <span>일반 요소</span>
               </div>
             </div>
@@ -193,8 +189,11 @@ function App() {
 
             <div className="rounded-md border-blue-600 border-l-4 bg-gray-50 p-4">
               <p className="m-0 text-gray-700 text-xs leading-relaxed">
-                <strong>💙</strong>로 시작하는 컴포넌트 이름은 디자인 시스템 요소로 간주되며, 해당
-                요소와 모든 하위 요소들이 디자인 시스템 영역으로 계산됩니다.
+                <strong>💙</strong>로 시작하는 컴포넌트 이름은 디자인 시스템 요소로 간주됩니다.
+                <br />
+                <br />
+                <strong>Coverage:</strong> 텍스트, 이미지, 프레임을 제외한 실제 UI 요소들 중 디자인
+                시스템 요소의 비율을 계산합니다.
               </p>
             </div>
           </div>

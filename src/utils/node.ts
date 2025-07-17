@@ -5,17 +5,29 @@ export function isDesignSystemElement(node: SceneNode): boolean {
   return node.name.startsWith('💙');
 }
 
-// 노드의 영역을 계산하는 함수
-export function calculateNodeArea(node: SceneNode): number {
-  if (
-    'width' in node &&
-    'height' in node &&
-    node.width !== undefined &&
-    node.height !== undefined
-  ) {
-    return node.width * node.height;
+// 커버리지 계산에서 제외할 요소인지 확인하는 함수
+export function shouldExcludeFromCoverage(node: SceneNode): boolean {
+  // 텍스트 노드 제외
+  if (node.type === 'TEXT') {
+    return true;
   }
-  return 0;
+
+  // 이미지 관련 노드 제외 (Rectangle with image fill 등)
+  if (node.type === 'RECTANGLE' && 'fills' in node && node.fills && Array.isArray(node.fills)) {
+    const hasImageFill = node.fills.some(
+      (fill) => fill && typeof fill === 'object' && 'type' in fill && fill.type === 'IMAGE',
+    );
+    if (hasImageFill) {
+      return true;
+    }
+  }
+
+  // 프레임 요소 제외
+  if (node.type === 'FRAME') {
+    return true;
+  }
+
+  return false;
 }
 
 // 프레임을 기준으로 한 절대 좌표를 계산하는 함수
@@ -56,15 +68,13 @@ export function extractDesignSystemElement(
   node: SceneNode,
   baseFrame: FrameNode,
 ): DesignSystemElement {
-  const area = calculateNodeArea(node);
   const absolutePos = getAbsolutePosition(node, baseFrame);
 
   return {
     id: node.id,
     name: node.name,
-    width: 'width' in node && node.width !== undefined ? node.width : 0,
-    height: 'height' in node && node.height !== undefined ? node.height : 0,
-    area: area,
+    width: node.width,
+    height: node.height,
     x: absolutePos.x,
     y: absolutePos.y,
     children: extractDesignSystemChildren(node, baseFrame),
@@ -87,7 +97,6 @@ export function extractNonDesignSystemElement(
   node: SceneNode,
   baseFrame: FrameNode,
 ): NonDesignSystemElement {
-  const area = calculateNodeArea(node);
   const absolutePos = getAbsolutePosition(node, baseFrame);
 
   // 최상위 프레임인지 확인 (baseFrame의 직접 자식 프레임)
@@ -96,9 +105,8 @@ export function extractNonDesignSystemElement(
   return {
     id: node.id,
     name: node.name,
-    width: 'width' in node && node.width !== undefined ? node.width : 0,
-    height: 'height' in node && node.height !== undefined ? node.height : 0,
-    area: area,
+    width: node.width,
+    height: node.height,
     x: absolutePos.x,
     y: absolutePos.y,
     isFrame: node.type === 'FRAME',
