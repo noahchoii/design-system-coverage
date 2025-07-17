@@ -1,4 +1,5 @@
 import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 import dns from "dns";
 import path, { resolve } from "path";
 import { defineConfig } from "vite";
@@ -17,12 +18,11 @@ export default defineConfig({
     },
     emptyOutDir: false,
   },
-  plugins: [react(), viteSingleFile()],
+  plugins: [react(), tailwindcss(), viteSingleFile()],
   server: {
     port: 3000,
     open: "/index.html",
   },
-
   resolve: {
     alias: [{ find: "~", replacement: path.resolve(__dirname, "src") }],
   },

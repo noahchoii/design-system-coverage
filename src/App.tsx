@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { DesignSystemElement, NonDesignSystemElement, FrameInfo } from "./types";
 import { Minimap } from "./components/minimap";
-import "./App.css";
+import "./global.css";
 
 interface CoverageData {
   totalArea: number;
@@ -77,71 +77,95 @@ function App() {
   };
 
   return (
-    <div className="app">
-      <header className="header">
-        <h1>디자인 시스템 커버리지</h1>
-        <p className="subtitle">💙로 시작하는 컴포넌트들의 영역 비율을 계산합니다</p>
+    <div className="p-5 min-h-screen">
+      <header className="text-center mb-8">
+        <h1 className="text-2xl font-semibold mb-2 text-gray-900">디자인 시스템 커버리지</h1>
+        <p className="text-sm text-gray-600 leading-relaxed">
+          💙로 시작하는 컴포넌트들의 영역 비율을 계산합니다
+        </p>
       </header>
 
-      <div className="content">
-        <div className="controls">
+      <div className="max-w-sm mx-auto">
+        <div className="flex gap-3 mb-6">
           <button
             onClick={handleCalculateCoverage}
             disabled={isCalculating}
-            className="calculate-button"
+            className="flex-1 bg-blue-600 text-white border-none py-3 px-5 rounded-md text-sm font-medium cursor-pointer transition-colors hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed"
           >
             {isCalculating ? "계산 중..." : "커버리지 계산"}
           </button>
 
           {coverageData && (
-            <button onClick={handleToggleHighlight} className="highlight-button">
+            <button
+              onClick={handleToggleHighlight}
+              className="bg-green-600 text-white border-none py-3 px-4 rounded-md text-sm font-medium cursor-pointer transition-colors hover:bg-green-700 whitespace-nowrap"
+            >
               {isHighlighted ? "하이라이트 제거" : "영역 표시"}
             </button>
           )}
         </div>
 
         {error && (
-          <div className="error">
-            <p>{error}</p>
+          <div className="bg-red-100 text-red-800 p-3 rounded-md mb-5 border border-red-200">
+            <p className="m-0 text-sm">{error}</p>
           </div>
         )}
 
         {coverageData && (
-          <div className="results">
-            <div className="coverage-summary">
-              <div className="coverage-percentage">
-                <span className="percentage-value">{coverageData.coverage.toFixed(1)}%</span>
-                <span className="percentage-label">커버리지</span>
+          <div className="bg-white rounded-lg p-5 shadow-sm">
+            <div className="text-center mb-6">
+              <div className="flex flex-col items-center mb-4">
+                <span className="text-4xl font-bold text-blue-600 leading-none">
+                  {coverageData.coverage.toFixed(1)}%
+                </span>
+                <span className="text-sm text-gray-600 mt-1">커버리지</span>
               </div>
 
-              <div className="coverage-bar">
-                <div className="coverage-fill" style={{ width: `${coverageData.coverage}%` }} />
+              <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                <div
+                  className="h-full coverage-fill"
+                  style={{ width: `${coverageData.coverage}%` }}
+                />
               </div>
             </div>
 
-            <div className="details">
-              <div className="detail-item">
-                <span className="detail-label">전체 영역</span>
-                <span className="detail-value">
+            <div className="border-t border-gray-200 pt-5 mb-5">
+              <div className="flex justify-between items-center py-2 border-b border-gray-100">
+                <span className="text-sm text-gray-600">전체 영역</span>
+                <span className="text-sm font-semibold text-gray-900">
                   {formatNumber(Math.round(coverageData.totalArea))} px²
                 </span>
               </div>
 
-              <div className="detail-item">
-                <span className="detail-label">디자인 시스템 영역</span>
-                <span className="detail-value">
+              <div className="flex justify-between items-center py-2 border-b border-gray-100">
+                <span className="text-sm text-gray-600">디자인 시스템 영역</span>
+                <span className="text-sm font-semibold text-gray-900">
                   {formatNumber(Math.round(coverageData.designSystemArea))} px²
+                </span>
+              </div>
+
+              <div className="flex justify-between items-center py-2 border-b border-gray-100">
+                <span className="text-sm text-gray-600">디자인 시스템 요소 수</span>
+                <span className="text-sm font-semibold text-gray-900">
+                  {coverageData.designSystemNodeCount}개
+                </span>
+              </div>
+
+              <div className="flex justify-between items-center py-2">
+                <span className="text-sm text-gray-600">일반 요소 수</span>
+                <span className="text-sm font-semibold text-gray-900">
+                  {coverageData.nonDesignSystemNodeCount}개
                 </span>
               </div>
             </div>
 
-            <div className="legend">
-              <div className="legend-item">
-                <div className="legend-color design-system"></div>
+            <div className="border-t border-gray-200 pt-4 mb-4">
+              <div className="flex items-center mb-2 text-xs text-gray-600">
+                <div className="w-4 h-4 rounded-sm bg-blue-600 mr-2 opacity-70"></div>
                 <span>디자인 시스템 요소 (💙)</span>
               </div>
-              <div className="legend-item">
-                <div className="legend-color non-design-system"></div>
+              <div className="flex items-center text-xs text-gray-600">
+                <div className="w-4 h-4 rounded-sm bg-red-600 mr-2 opacity-70"></div>
                 <span>일반 요소</span>
               </div>
             </div>
@@ -156,16 +180,18 @@ function App() {
         )}
 
         {!coverageData && !error && !isCalculating && (
-          <div className="instructions">
-            <h3>사용 방법</h3>
-            <ol>
-              <li>분석하고 싶은 프레임을 선택하세요</li>
-              <li>'커버리지 계산' 버튼을 클릭하세요</li>
-              <li>결과를 확인하고 '영역 표시' 버튼으로 시각화하세요</li>
+          <div className="bg-white rounded-lg p-5 shadow-sm">
+            <h3 className="text-lg font-semibold mb-4 text-gray-900">사용 방법</h3>
+            <ol className="pl-5 mb-5 list-decimal">
+              <li className="mb-2 text-sm leading-relaxed">분석하고 싶은 프레임을 선택하세요</li>
+              <li className="mb-2 text-sm leading-relaxed">'커버리지 계산' 버튼을 클릭하세요</li>
+              <li className="mb-2 text-sm leading-relaxed">
+                결과를 확인하고 '영역 표시' 버튼으로 시각화하세요
+              </li>
             </ol>
 
-            <div className="info">
-              <p>
+            <div className="bg-gray-50 p-4 rounded-md border-l-4 border-blue-600">
+              <p className="m-0 text-xs leading-relaxed text-gray-700">
                 <strong>💙</strong>로 시작하는 컴포넌트 이름은 디자인 시스템 요소로 간주되며, 해당
                 요소와 모든 하위 요소들이 디자인 시스템 영역으로 계산됩니다.
               </p>

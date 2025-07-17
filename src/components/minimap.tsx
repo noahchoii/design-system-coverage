@@ -112,24 +112,27 @@ export function Minimap({
   }, [canvas, frameInfo, designSystemElements, nonDesignSystemElements]);
 
   return (
-    <div className="minimap-container">
-      <h3>시각적 커버리지 맵</h3>
-      <canvas ref={setCanvas} className="minimap-canvas" />
-      <div className="minimap-legend">
-        <div className="minimap-legend-item">
-          <span className="minimap-legend-color design-system"></span>
+    <div className="bg-white rounded-lg p-5 mt-4 shadow-sm">
+      <h3 className="text-base font-semibold mb-4 text-gray-900">시각적 커버리지 맵</h3>
+      <canvas
+        ref={setCanvas}
+        className="minimap-canvas border border-gray-300 rounded block mx-auto bg-white"
+      />
+      <div className="flex flex-wrap justify-center gap-3 mt-3">
+        <div className="flex items-center gap-1.5 text-xs text-gray-600 min-w-0">
+          <span className="w-3 h-3 rounded-sm bg-blue-600"></span>
           <span>디자인 시스템</span>
         </div>
-        <div className="minimap-legend-item">
-          <span className="minimap-legend-color top-level-frame"></span>
+        <div className="flex items-center gap-1.5 text-xs text-gray-600 min-w-0">
+          <span className="w-3 h-3 rounded-sm bg-gray-100"></span>
           <span>최상위 프레임</span>
         </div>
-        <div className="minimap-legend-item">
-          <span className="minimap-legend-color sub-frame"></span>
+        <div className="flex items-center gap-1.5 text-xs text-gray-600 min-w-0">
+          <span className="w-3 h-3 rounded-sm bg-lime-400"></span>
           <span>하위 프레임</span>
         </div>
-        <div className="minimap-legend-item">
-          <span className="minimap-legend-color non-design-element"></span>
+        <div className="flex items-center gap-1.5 text-xs text-gray-600 min-w-0">
+          <span className="w-3 h-3 rounded-sm bg-pink-300"></span>
           <span>일반 요소</span>
         </div>
       </div>
