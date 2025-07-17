@@ -1,15 +1,15 @@
-import { DesignSystemElement, NonDesignSystemElement } from "../types";
+import type { DesignSystemElement, NonDesignSystemElement } from '../types';
 
 // 디자인 시스템 요소인지 확인하는 함수
 export function isDesignSystemElement(node: SceneNode): boolean {
-  return node.name.startsWith("💙");
+  return node.name.startsWith('💙');
 }
 
 // 노드의 영역을 계산하는 함수
 export function calculateNodeArea(node: SceneNode): number {
   if (
-    "width" in node &&
-    "height" in node &&
+    'width' in node &&
+    'height' in node &&
     node.width !== undefined &&
     node.height !== undefined
   ) {
@@ -21,7 +21,7 @@ export function calculateNodeArea(node: SceneNode): number {
 // 프레임을 기준으로 한 절대 좌표를 계산하는 함수
 export function getAbsolutePosition(
   node: SceneNode,
-  baseFrame: FrameNode
+  baseFrame: FrameNode,
 ): { x: number; y: number } {
   let absoluteX = 0;
   let absoluteY = 0;
@@ -31,8 +31,8 @@ export function getAbsolutePosition(
 
   while (currentNode && currentNode !== baseFrame) {
     if (
-      "x" in currentNode &&
-      "y" in currentNode &&
+      'x' in currentNode &&
+      'y' in currentNode &&
       currentNode.x !== undefined &&
       currentNode.y !== undefined
     ) {
@@ -42,7 +42,7 @@ export function getAbsolutePosition(
 
     // 부모 노드로 이동
     currentNode =
-      currentNode.parent && currentNode.parent.type !== "PAGE"
+      currentNode.parent && currentNode.parent.type !== 'PAGE'
         ? (currentNode.parent as SceneNode)
         : null;
   }
@@ -54,7 +54,7 @@ export function getAbsolutePosition(
 // 디자인 시스템 요소 정보를 추출하는 함수
 export function extractDesignSystemElement(
   node: SceneNode,
-  baseFrame: FrameNode
+  baseFrame: FrameNode,
 ): DesignSystemElement {
   const area = calculateNodeArea(node);
   const absolutePos = getAbsolutePosition(node, baseFrame);
@@ -62,8 +62,8 @@ export function extractDesignSystemElement(
   return {
     id: node.id,
     name: node.name,
-    width: "width" in node && node.width !== undefined ? node.width : 0,
-    height: "height" in node && node.height !== undefined ? node.height : 0,
+    width: 'width' in node && node.width !== undefined ? node.width : 0,
+    height: 'height' in node && node.height !== undefined ? node.height : 0,
     area: area,
     x: absolutePos.x,
     y: absolutePos.y,
@@ -74,9 +74,9 @@ export function extractDesignSystemElement(
 // 디자인 시스템 요소의 자식들을 추출하는 함수
 export function extractDesignSystemChildren(
   node: SceneNode,
-  baseFrame: FrameNode
+  baseFrame: FrameNode,
 ): DesignSystemElement[] | undefined {
-  if ("children" in node && node.children !== undefined && node.children.length > 0) {
+  if ('children' in node && node.children !== undefined && node.children.length > 0) {
     return node.children.map((child) => extractDesignSystemElement(child, baseFrame));
   }
   return undefined;
@@ -85,23 +85,23 @@ export function extractDesignSystemChildren(
 // 비디자인 시스템 요소 정보를 추출하는 함수
 export function extractNonDesignSystemElement(
   node: SceneNode,
-  baseFrame: FrameNode
+  baseFrame: FrameNode,
 ): NonDesignSystemElement {
   const area = calculateNodeArea(node);
   const absolutePos = getAbsolutePosition(node, baseFrame);
 
   // 최상위 프레임인지 확인 (baseFrame의 직접 자식 프레임)
-  const isTopLevelFrame = node.type === "FRAME" && node.parent === baseFrame;
+  const isTopLevelFrame = node.type === 'FRAME' && node.parent === baseFrame;
 
   return {
     id: node.id,
     name: node.name,
-    width: "width" in node && node.width !== undefined ? node.width : 0,
-    height: "height" in node && node.height !== undefined ? node.height : 0,
+    width: 'width' in node && node.width !== undefined ? node.width : 0,
+    height: 'height' in node && node.height !== undefined ? node.height : 0,
     area: area,
     x: absolutePos.x,
     y: absolutePos.y,
-    isFrame: node.type === "FRAME",
+    isFrame: node.type === 'FRAME',
     isTopLevelFrame: isTopLevelFrame,
   };
 }

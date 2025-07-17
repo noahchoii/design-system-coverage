@@ -1,10 +1,10 @@
 // 플러그인 메시지 타입 정의
 export interface PluginMessage {
-  type: "calculate-coverage" | "highlight-nodes" | "remove-highlight";
+  type: 'calculate-coverage' | 'highlight-nodes' | 'remove-highlight';
 }
 
 export interface CoverageResultMessage {
-  type: "coverage-result";
+  type: 'coverage-result';
   data: {
     totalArea: number;
     designSystemArea: number;
@@ -51,7 +51,7 @@ export interface NonDesignSystemElement {
 }
 
 export interface ErrorMessage {
-  type: "error";
+  type: 'error';
   message: string;
 }
 

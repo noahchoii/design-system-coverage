@@ -1,14 +1,14 @@
-import { CoverageResultMessage, DesignSystemElement, NonDesignSystemElement } from "../types";
+import type { CoverageResultMessage, DesignSystemElement, NonDesignSystemElement } from '../types';
 import {
-  isDesignSystemElement,
   extractDesignSystemElement,
   extractNonDesignSystemElement,
-} from "./node";
+  isDesignSystemElement,
+} from './node';
 
 // 재귀적으로 디자인 시스템 요소들을 찾는 함수
 export function analyzeNode(
   node: SceneNode,
-  baseFrame: FrameNode
+  baseFrame: FrameNode,
 ): {
   designSystemElements: DesignSystemElement[];
   nonDesignSystemElements: NonDesignSystemElement[];
@@ -30,7 +30,7 @@ export function analyzeNode(
     // 자식들은 별도로 분석하지 않음 (이미 부모 요소에 포함됨)
   } else {
     // 디자인 시스템 요소가 아니라면 자식들을 검사
-    if ("children" in node && node.children !== undefined && node.children.length > 0) {
+    if ('children' in node && node.children !== undefined && node.children.length > 0) {
       for (const child of node.children) {
         const childAnalysis = analyzeNode(child, baseFrame);
         designSystemElements.push(...childAnalysis.designSystemElements);
@@ -62,7 +62,7 @@ export function calculateCoverage(frame: FrameNode): CoverageResultMessage {
   const coverage = frameArea > 0 ? (analysis.designSystemArea / frameArea) * 100 : 0;
 
   return {
-    type: "coverage-result",
+    type: 'coverage-result',
     data: {
       totalArea: frameArea,
       designSystemArea: analysis.designSystemArea,

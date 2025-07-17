@@ -1,5 +1,6 @@
-import { useState, useEffect } from "react";
-import { DesignSystemElement, NonDesignSystemElement, FrameInfo } from "../types";
+import { useEffect, useState } from 'react';
+
+import type { DesignSystemElement, FrameInfo, NonDesignSystemElement } from '../types';
 
 interface MinimapProps {
   frameInfo: FrameInfo;
@@ -18,7 +19,7 @@ export function Minimap({
   useEffect(() => {
     if (!canvas) return;
 
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
     // 캔버스 크기를 프레임 비율에 맞게 동적으로 계산
@@ -26,7 +27,8 @@ export function Minimap({
     const maxHeight = 250;
     const frameRatio = frameInfo.width / frameInfo.height;
 
-    let canvasWidth, canvasHeight;
+    let canvasWidth: number;
+    let canvasHeight: number;
 
     if (frameRatio > maxWidth / maxHeight) {
       // 프레임이 더 가로로 긴 경우
@@ -46,11 +48,11 @@ export function Minimap({
     ctx.clearRect(0, 0, canvasWidth, canvasHeight);
 
     // 배경 (회색)
-    ctx.fillStyle = "#f0f0f0";
+    ctx.fillStyle = '#f0f0f0';
     ctx.fillRect(0, 0, canvasWidth, canvasHeight);
 
     // 프레임 테두리
-    ctx.strokeStyle = "#ddd";
+    ctx.strokeStyle = '#ddd';
     ctx.lineWidth = 1;
     ctx.strokeRect(0, 0, canvasWidth, canvasHeight);
 
@@ -61,7 +63,7 @@ export function Minimap({
     // 요소를 그리는 함수
     const drawElement = (
       element: DesignSystemElement | NonDesignSystemElement,
-      isDesignSystem: boolean
+      isDesignSystem: boolean,
     ) => {
       // 이미 베이스 프레임 기준으로 계산된 상대 좌표 사용
       const relativeX = element.x;
@@ -82,17 +84,17 @@ export function Minimap({
       ) {
         // 색상 결정
         if (isDesignSystem) {
-          ctx.fillStyle = "#0066cc"; // 디자인 시스템: 파란색
+          ctx.fillStyle = '#0066cc'; // 디자인 시스템: 파란색
         } else {
           const nonDesignElement = element as NonDesignSystemElement;
           if (nonDesignElement.isFrame) {
             if (nonDesignElement.isTopLevelFrame) {
-              ctx.fillStyle = "#f0f0f5"; // 최상위 프레임: 밝은 회색
+              ctx.fillStyle = '#f0f0f5'; // 최상위 프레임: 밝은 회색
             } else {
-              ctx.fillStyle = "#cdced6"; // 하위 프레임: 중간 회색
+              ctx.fillStyle = '#cdced6'; // 하위 프레임: 중간 회색
             }
           } else {
-            ctx.fillStyle = "#FFB2B2"; // 비디자인 시스템 일반 요소: 진한 회색
+            ctx.fillStyle = '#FFB2B2'; // 비디자인 시스템 일반 요소: 진한 회색
           }
         }
 
@@ -112,27 +114,27 @@ export function Minimap({
   }, [canvas, frameInfo, designSystemElements, nonDesignSystemElements]);
 
   return (
-    <div className="bg-white rounded-lg p-5 mt-4 shadow-sm">
-      <h3 className="text-base font-semibold mb-4 text-gray-900">시각적 커버리지 맵</h3>
+    <div className="mt-4 rounded-lg bg-white p-5 shadow-sm">
+      <h3 className="mb-4 font-semibold text-base text-gray-900">시각적 커버리지 맵</h3>
       <canvas
         ref={setCanvas}
-        className="minimap-canvas border border-gray-300 rounded block mx-auto bg-white"
+        className="minimap-canvas mx-auto block rounded border border-gray-300 bg-white"
       />
-      <div className="flex flex-wrap justify-center gap-3 mt-3">
-        <div className="flex items-center gap-1.5 text-xs text-gray-600 min-w-0">
-          <span className="w-3 h-3 rounded-sm bg-blue-600"></span>
+      <div className="mt-3 flex flex-wrap justify-center gap-3">
+        <div className="flex min-w-0 items-center gap-1.5 text-gray-600 text-xs">
+          <span className="h-3 w-3 rounded-sm bg-blue-600" />
           <span>디자인 시스템</span>
         </div>
-        <div className="flex items-center gap-1.5 text-xs text-gray-600 min-w-0">
-          <span className="w-3 h-3 rounded-sm bg-gray-100"></span>
+        <div className="flex min-w-0 items-center gap-1.5 text-gray-600 text-xs">
+          <span className="h-3 w-3 rounded-sm bg-gray-100" />
           <span>최상위 프레임</span>
         </div>
-        <div className="flex items-center gap-1.5 text-xs text-gray-600 min-w-0">
-          <span className="w-3 h-3 rounded-sm bg-lime-400"></span>
+        <div className="flex min-w-0 items-center gap-1.5 text-gray-600 text-xs">
+          <span className="h-3 w-3 rounded-sm bg-lime-400" />
           <span>하위 프레임</span>
         </div>
-        <div className="flex items-center gap-1.5 text-xs text-gray-600 min-w-0">
-          <span className="w-3 h-3 rounded-sm bg-pink-300"></span>
+        <div className="flex min-w-0 items-center gap-1.5 text-gray-600 text-xs">
+          <span className="h-3 w-3 rounded-sm bg-pink-300" />
           <span>일반 요소</span>
         </div>
       </div>

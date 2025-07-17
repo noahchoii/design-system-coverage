@@ -8,7 +8,7 @@
     "build": "bun run build:code && bun run build:ui",
     "build:ui": "vite build -c vite.config.ui.ts",
     "build:code": "vite build -c vite.config.code.ts",
-    "lint": "eslint .",
+    "lint": "bunx biome check",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -16,8 +16,7 @@
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
-    "@eslint/js": "^9.30.1",
-    "@figma/eslint-plugin-figma-plugins": "*",
+    "@biomejs/biome": "2.1.1",
     "@figma/plugin-typings": "*",
     "@tailwindcss/vite": "^4.1.11",
     "@types/node": "^24.0.14",
@@ -25,13 +24,9 @@
     "@types/react-dom": "^19.1.6",
     "@vitejs/plugin-react": "^4.6.0",
     "@vitejs/plugin-react-swc": "^3.10.2",
-    "eslint": "^9.30.1",
-    "eslint-plugin-react-hooks": "^5.2.0",
-    "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^16.3.0",
     "tailwindcss": "^4.1.11",
     "typescript": "~5.8.3",
-    "typescript-eslint": "^8.35.1",
     "vite": "^7.0.4",
     "vite-plugin-singlefile": "^2.3.0"
   }

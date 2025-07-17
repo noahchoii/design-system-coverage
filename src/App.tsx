@@ -1,7 +1,8 @@
-import { useState, useEffect } from "react";
-import { DesignSystemElement, NonDesignSystemElement, FrameInfo } from "./types";
-import { Minimap } from "./components/minimap";
-import "./global.css";
+import { useEffect, useState } from 'react';
+
+import { Minimap } from './components/minimap';
+import type { DesignSystemElement, FrameInfo, NonDesignSystemElement } from './types';
+import './global.css';
 
 interface CoverageData {
   totalArea: number;
@@ -26,20 +27,20 @@ function App() {
       const { type, data, message } = event.data.pluginMessage;
 
       switch (type) {
-        case "coverage-result":
+        case 'coverage-result':
           setCoverageData(data);
           setIsCalculating(false);
           setError(null);
           break;
-        case "error":
+        case 'error':
           setError(message);
           setIsCalculating(false);
           break;
       }
     };
 
-    window.addEventListener("message", handleMessage);
-    return () => window.removeEventListener("message", handleMessage);
+    window.addEventListener('message', handleMessage);
+    return () => window.removeEventListener('message', handleMessage);
   }, []);
 
   const handleCalculateCoverage = () => {
@@ -47,9 +48,9 @@ function App() {
     setError(null);
     parent.postMessage(
       {
-        pluginMessage: { type: "calculate-coverage" },
+        pluginMessage: { type: 'calculate-coverage' },
       },
-      "*"
+      '*',
     );
   };
 
@@ -57,115 +58,115 @@ function App() {
     if (isHighlighted) {
       parent.postMessage(
         {
-          pluginMessage: { type: "remove-highlight" },
+          pluginMessage: { type: 'remove-highlight' },
         },
-        "*"
+        '*',
       );
     } else {
       parent.postMessage(
         {
-          pluginMessage: { type: "highlight-nodes" },
+          pluginMessage: { type: 'highlight-nodes' },
         },
-        "*"
+        '*',
       );
     }
     setIsHighlighted(!isHighlighted);
   };
 
   const formatNumber = (num: number): string => {
-    return num.toLocaleString("ko-KR");
+    return num.toLocaleString('ko-KR');
   };
 
   return (
-    <div className="p-5 min-h-screen">
-      <header className="text-center mb-8">
-        <h1 className="text-2xl font-semibold mb-2 text-gray-900">디자인 시스템 커버리지</h1>
-        <p className="text-sm text-gray-600 leading-relaxed">
+    <div className="min-h-screen p-5">
+      <header className="mb-8 text-center">
+        <h1 className="mb-2 font-semibold text-2xl text-gray-900">디자인 시스템 커버리지</h1>
+        <p className="text-gray-600 text-sm leading-relaxed">
           Vapor 디자인 시스템 컴포넌트들의 커버리지 비율을 계산합니다
         </p>
       </header>
 
-      <div className="max-w-sm mx-auto">
-        <div className="flex gap-3 mb-6">
+      <div className="mx-auto max-w-sm">
+        <div className="mb-6 flex gap-3">
           <button
             onClick={handleCalculateCoverage}
             disabled={isCalculating}
-            className="flex-1 bg-blue-600 text-white border-none py-3 px-5 rounded-md text-sm font-medium cursor-pointer transition-colors hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed"
+            className="flex-1 cursor-pointer rounded-md border-none bg-blue-600 px-5 py-3 font-medium text-sm text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-gray-400"
           >
-            {isCalculating ? "계산 중..." : "커버리지 계산"}
+            {isCalculating ? '계산 중...' : '커버리지 계산'}
           </button>
 
           {coverageData && (
             <button
               onClick={handleToggleHighlight}
-              className="bg-green-600 text-white border-none py-3 px-4 rounded-md text-sm font-medium cursor-pointer transition-colors hover:bg-green-700 whitespace-nowrap"
+              className="cursor-pointer whitespace-nowrap rounded-md border-none bg-green-600 px-4 py-3 font-medium text-sm text-white transition-colors hover:bg-green-700"
             >
-              {isHighlighted ? "하이라이트 제거" : "영역 표시"}
+              {isHighlighted ? '하이라이트 제거' : '영역 표시'}
             </button>
           )}
         </div>
 
         {error && (
-          <div className="bg-red-100 text-red-800 p-3 rounded-md mb-5 border border-red-200">
+          <div className="mb-5 rounded-md border border-red-200 bg-red-100 p-3 text-red-800">
             <p className="m-0 text-sm">{error}</p>
           </div>
         )}
 
         {coverageData && (
-          <div className="bg-white rounded-lg p-5 shadow-sm">
-            <div className="text-center mb-6">
-              <div className="flex flex-col items-center mb-4">
-                <span className="text-4xl font-bold text-blue-600 leading-none">
+          <div className="rounded-lg bg-white p-5 shadow-sm">
+            <div className="mb-6 text-center">
+              <div className="mb-4 flex flex-col items-center">
+                <span className="font-bold text-4xl text-blue-600 leading-none">
                   {coverageData.coverage.toFixed(1)}%
                 </span>
-                <span className="text-sm text-gray-600 mt-1">커버리지</span>
+                <span className="mt-1 text-gray-600 text-sm">커버리지</span>
               </div>
 
-              <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-gray-200">
                 <div
-                  className="h-full coverage-fill"
+                  className="coverage-fill h-full"
                   style={{ width: `${coverageData.coverage}%` }}
                 />
               </div>
             </div>
 
-            <div className="border-t border-gray-200 pt-5 mb-5">
-              <div className="flex justify-between items-center py-2 border-b border-gray-100">
-                <span className="text-sm text-gray-600">전체 영역</span>
-                <span className="text-sm font-semibold text-gray-900">
+            <div className="mb-5 border-gray-200 border-t pt-5">
+              <div className="flex items-center justify-between border-gray-100 border-b py-2">
+                <span className="text-gray-600 text-sm">전체 영역</span>
+                <span className="font-semibold text-gray-900 text-sm">
                   {formatNumber(Math.round(coverageData.totalArea))} px²
                 </span>
               </div>
 
-              <div className="flex justify-between items-center py-2 border-b border-gray-100">
-                <span className="text-sm text-gray-600">디자인 시스템 영역</span>
-                <span className="text-sm font-semibold text-gray-900">
+              <div className="flex items-center justify-between border-gray-100 border-b py-2">
+                <span className="text-gray-600 text-sm">디자인 시스템 영역</span>
+                <span className="font-semibold text-gray-900 text-sm">
                   {formatNumber(Math.round(coverageData.designSystemArea))} px²
                 </span>
               </div>
 
-              <div className="flex justify-between items-center py-2 border-b border-gray-100">
-                <span className="text-sm text-gray-600">디자인 시스템 요소 수</span>
-                <span className="text-sm font-semibold text-gray-900">
+              <div className="flex items-center justify-between border-gray-100 border-b py-2">
+                <span className="text-gray-600 text-sm">디자인 시스템 요소 수</span>
+                <span className="font-semibold text-gray-900 text-sm">
                   {coverageData.designSystemNodeCount}개
                 </span>
               </div>
 
-              <div className="flex justify-between items-center py-2">
-                <span className="text-sm text-gray-600">일반 요소 수</span>
-                <span className="text-sm font-semibold text-gray-900">
+              <div className="flex items-center justify-between py-2">
+                <span className="text-gray-600 text-sm">일반 요소 수</span>
+                <span className="font-semibold text-gray-900 text-sm">
                   {coverageData.nonDesignSystemNodeCount}개
                 </span>
               </div>
             </div>
 
-            <div className="border-t border-gray-200 pt-4 mb-4">
-              <div className="flex items-center mb-2 text-xs text-gray-600">
-                <div className="w-4 h-4 rounded-sm bg-blue-600 mr-2 opacity-70"></div>
+            <div className="mb-4 border-gray-200 border-t pt-4">
+              <div className="mb-2 flex items-center text-gray-600 text-xs">
+                <div className="mr-2 h-4 w-4 rounded-sm bg-blue-600 opacity-70" />
                 <span>디자인 시스템 요소 (💙)</span>
               </div>
-              <div className="flex items-center text-xs text-gray-600">
-                <div className="w-4 h-4 rounded-sm bg-red-600 mr-2 opacity-70"></div>
+              <div className="flex items-center text-gray-600 text-xs">
+                <div className="mr-2 h-4 w-4 rounded-sm bg-red-600 opacity-70" />
                 <span>일반 요소</span>
               </div>
             </div>
@@ -180,9 +181,9 @@ function App() {
         )}
 
         {!coverageData && !error && !isCalculating && (
-          <div className="bg-white rounded-lg p-5 shadow-sm">
-            <h3 className="text-lg font-semibold mb-4 text-gray-900">사용 방법</h3>
-            <ol className="pl-5 mb-5 list-decimal">
+          <div className="rounded-lg bg-white p-5 shadow-sm">
+            <h3 className="mb-4 font-semibold text-gray-900 text-lg">사용 방법</h3>
+            <ol className="mb-5 list-decimal pl-5">
               <li className="mb-2 text-sm leading-relaxed">분석하고 싶은 프레임을 선택하세요</li>
               <li className="mb-2 text-sm leading-relaxed">'커버리지 계산' 버튼을 클릭하세요</li>
               <li className="mb-2 text-sm leading-relaxed">
@@ -190,8 +191,8 @@ function App() {
               </li>
             </ol>
 
-            <div className="bg-gray-50 p-4 rounded-md border-l-4 border-blue-600">
-              <p className="m-0 text-xs leading-relaxed text-gray-700">
+            <div className="rounded-md border-blue-600 border-l-4 bg-gray-50 p-4">
+              <p className="m-0 text-gray-700 text-xs leading-relaxed">
                 <strong>💙</strong>로 시작하는 컴포넌트 이름은 디자인 시스템 요소로 간주되며, 해당
                 요소와 모든 하위 요소들이 디자인 시스템 영역으로 계산됩니다.
               </p>
