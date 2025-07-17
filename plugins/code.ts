@@ -9,7 +9,7 @@ import { highlightElements, removeHighlights } from "../src/utils/highlight";
 figma.showUI(__html__, {
   width: 400,
   height: 600,
-  title: "Design System Coverage",
+  title: "Vapor Coverage",
 });
 
 // 전역 변수로 마지막 분석 결과 저장

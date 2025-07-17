@@ -81,7 +81,7 @@ function App() {
       <header className="text-center mb-8">
         <h1 className="text-2xl font-semibold mb-2 text-gray-900">디자인 시스템 커버리지</h1>
         <p className="text-sm text-gray-600 leading-relaxed">
-          💙로 시작하는 컴포넌트들의 영역 비율을 계산합니다
+          Vapor 디자인 시스템 컴포넌트들의 커버리지 비율을 계산합니다
         </p>
       </header>
 
