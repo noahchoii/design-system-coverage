@@ -27,11 +27,6 @@ export function shouldExcludeFromCoverage(node: SceneNode): boolean {
     }
   }
 
-  // 프레임 요소 제외
-  if (node.type === 'FRAME') {
-    return true;
-  }
-
   return false;
 }
 

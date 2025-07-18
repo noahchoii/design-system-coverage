@@ -15,7 +15,9 @@ interface NodeAnalysisResult {
   totalElementCount: number;
   designSystemElementCount: number;
   nonDesignSystemElementCount: number;
-} // 재귀적으로 디자인 시스템 요소들을 찾는 함수
+}
+
+// 재귀적으로 디자인 시스템 요소들을 찾는 함수
 export function analyzeNode(node: SceneNode, baseFrame: FrameNode): NodeAnalysisResult {
   const result: NodeAnalysisResult = {
     designSystemElements: [],
@@ -43,6 +45,28 @@ export function analyzeNode(node: SceneNode, baseFrame: FrameNode): NodeAnalysis
 
   // 디자인 시스템 요소가 아닌 경우
   if ('children' in node && node.children !== undefined && node.children.length > 0) {
+    // Frame 요소의 경우 시각적 표시를 위해 요소로 포함하지만 카운팅은 하지 않음
+    if (node.type === 'FRAME') {
+      const element = extractNonDesignSystemElement(node, baseFrame);
+      result.nonDesignSystemElements.push(element);
+      // Frame은 카운팅하지 않음 (자식 요소들만 카운팅)
+
+      // 자식들을 재귀적으로 분석
+      for (const child of node.children) {
+        const childAnalysis = analyzeNode(child, baseFrame);
+
+        // 결과 병합
+        result.designSystemElements.push(...childAnalysis.designSystemElements);
+        result.nonDesignSystemElements.push(...childAnalysis.nonDesignSystemElements);
+
+        result.totalElementCount += childAnalysis.totalElementCount;
+        result.designSystemElementCount += childAnalysis.designSystemElementCount;
+        result.nonDesignSystemElementCount += childAnalysis.nonDesignSystemElementCount;
+      }
+
+      return result;
+    }
+
     // 현재 노드가 컴포넌트 인스턴스라면 자체도 집계에 포함
     if (node.type === 'INSTANCE' && !shouldExcludeFromCoverage(node)) {
       const element = extractNonDesignSystemElement(node, baseFrame);

@@ -99,6 +99,25 @@ export function Minimap({
         }
 
         ctx.fillRect(canvasX, canvasY, canvasElementWidth, canvasElementHeight);
+
+        // Frame 요소에 점선 테두리 추가 (디자인 시스템, 비디자인 시스템 모두)
+        let isFrameElement = false;
+        if (isDesignSystem) {
+          // 디자인 시스템 요소의 경우 name에 'Frame'이 포함되어 있는지 확인
+          isFrameElement = element.name.toLowerCase().includes('frame');
+        } else {
+          // 비디자인 시스템 요소의 경우 isFrame 속성 확인
+          const nonDesignElement = element as NonDesignSystemElement;
+          isFrameElement = nonDesignElement.isFrame;
+        }
+
+        if (isFrameElement) {
+          ctx.strokeStyle = '#888888';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([3, 3]); // 점선 패턴 (3px 선, 3px 공백)
+          ctx.strokeRect(canvasX, canvasY, canvasElementWidth, canvasElementHeight);
+          ctx.setLineDash([]); // 점선 패턴 초기화
+        }
       }
     };
 
@@ -128,6 +147,12 @@ export function Minimap({
         <div className="flex min-w-0 items-center gap-1.5 text-gray-600 text-xs">
           <span className="h-3 w-3 rounded-sm bg-red-400 opacity-70" />
           <span>일반 요소</span>
+        </div>
+        <div className="flex min-w-0 items-center gap-1.5 text-gray-600 text-xs">
+          <span className="relative h-3 w-3 rounded-sm bg-gray-300 opacity-70">
+            <span className="absolute inset-0 rounded-sm border border-gray-600 border-dashed" />
+          </span>
+          <span>프레임</span>
         </div>
       </div>
     </div>
