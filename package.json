@@ -1,13 +1,13 @@
 {
   "name": "vapor-coverage",
-  "private": true,
   "version": "0.0.0",
+  "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
     "build": "bun run build:code && bun run build:ui",
-    "build:ui": "vite build -c vite.config.ui.ts",
     "build:code": "vite build -c vite.config.code.ts",
+    "build:ui": "vite build -c vite.config.ui.ts",
+    "dev": "vite",
     "lint": "bunx biome check",
     "preview": "vite preview"
   },
