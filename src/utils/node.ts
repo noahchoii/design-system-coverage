@@ -7,6 +7,11 @@ export function isDesignSystemElement(node: SceneNode): boolean {
 
 // 커버리지 계산에서 제외할 요소인지 확인하는 함수
 export function shouldExcludeFromCoverage(node: SceneNode): boolean {
+  // 컴포넌트 인스턴스는 타입에 관계없이 포함
+  if (node.type === 'INSTANCE') {
+    return false;
+  }
+
   // 텍스트 노드 제외
   if (node.type === 'TEXT') {
     return true;

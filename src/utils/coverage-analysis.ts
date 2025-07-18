@@ -43,6 +43,18 @@ export function analyzeNode(node: SceneNode, baseFrame: FrameNode): NodeAnalysis
 
   // 디자인 시스템 요소가 아닌 경우
   if ('children' in node && node.children !== undefined && node.children.length > 0) {
+    // 현재 노드가 컴포넌트 인스턴스라면 자체도 집계에 포함
+    if (node.type === 'INSTANCE' && !shouldExcludeFromCoverage(node)) {
+      const element = extractNonDesignSystemElement(node, baseFrame);
+      result.nonDesignSystemElements.push(element);
+
+      result.totalElementCount += 1;
+      result.nonDesignSystemElementCount += 1;
+
+      // 인스턴스의 경우 자식들은 분석하지 않음 (인스턴스 자체를 하나의 요소로 간주)
+      return result;
+    }
+
     // 자식이 있는 경우 자식들을 재귀적으로 분석
     for (const child of node.children) {
       const childAnalysis = analyzeNode(child, baseFrame);
@@ -57,11 +69,11 @@ export function analyzeNode(node: SceneNode, baseFrame: FrameNode): NodeAnalysis
     }
   } else {
     // 자식이 없는 경우 (leaf node)
-    const element = extractNonDesignSystemElement(node, baseFrame);
-    result.nonDesignSystemElements.push(element);
-
-    // 요소 개수 기반 계산
+    // Text와 Image 노드는 완전히 제외
     if (!shouldExcludeFromCoverage(node)) {
+      const element = extractNonDesignSystemElement(node, baseFrame);
+      result.nonDesignSystemElements.push(element);
+
       result.totalElementCount += 1;
       result.nonDesignSystemElementCount += 1;
     }
