@@ -52,4 +52,9 @@ export interface ErrorMessage {
   message: string;
 }
 
-export type UIMessage = CoverageResultMessage | ErrorMessage;
+export interface ResetMessage {
+  type: 'reset';
+  message: string;
+}
+
+export type UIMessage = CoverageResultMessage | ErrorMessage | ResetMessage;

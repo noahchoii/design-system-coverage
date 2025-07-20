@@ -36,6 +36,12 @@ function App() {
           setError(message);
           setIsCalculating(false);
           break;
+        case 'reset':
+          setCoverageData(null);
+          setIsCalculating(false);
+          setError(null);
+          setIsHighlighted(false);
+          break;
       }
     };
 
@@ -78,7 +84,7 @@ function App() {
       <header className="mb-8 text-center">
         <h1 className="mb-2 font-semibold text-2xl text-gray-900">디자인 시스템 커버리지</h1>
         <p className="text-gray-600 text-sm leading-relaxed">
-          Vapor 디자인 시스템 컴포넌트들의 커버리지 비율을 계산합니다
+          프레임을 선택하면 자동으로 Vapor 디자인 시스템 커버리지를 계산합니다
         </p>
       </header>
 
@@ -89,7 +95,7 @@ function App() {
             disabled={isCalculating}
             className="flex-1 cursor-pointer rounded-md border-none bg-blue-600 px-5 py-3 font-medium text-sm text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-gray-400"
           >
-            {isCalculating ? '계산 중...' : '커버리지 계산'}
+            {isCalculating ? '계산 중...' : '다시 계산'}
           </button>
 
           {coverageData && (
