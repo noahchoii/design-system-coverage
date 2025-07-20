@@ -11,10 +11,10 @@ export function highlightElements(
   // 기존 하이라이트 제거
   removeHighlights();
 
-  // 디자인 시스템 요소들을 파란색으로 하이라이트
+  // 디자인 시스템 요소들을 파란색으로 하이라이트 (Frame 제외)
   designSystemElements.forEach(async (element) => {
     const node = await figma.getNodeByIdAsync(element.id);
-    if (node && 'fills' in node && node.fills !== undefined) {
+    if (node && 'fills' in node && node.fills !== undefined && node.type !== 'FRAME') {
       // 원본 스타일 저장
       highlightedNodes.set(node.id, node.fills);
 
@@ -29,8 +29,13 @@ export function highlightElements(
     }
   });
 
-  // 비디자인 시스템 요소들을 빨간색으로 하이라이트
+  // 비디자인 시스템 요소들을 빨간색으로 하이라이트 (Frame 제외)
   nonDesignSystemElements.forEach(async (element) => {
+    // Frame 요소는 하이라이트하지 않음
+    if (element.isFrame) {
+      return;
+    }
+
     const node = await figma.getNodeByIdAsync(element.id);
     if (node && 'fills' in node && node.fills !== undefined) {
       // 원본 스타일 저장
