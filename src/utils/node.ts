@@ -1,13 +1,13 @@
 import type { DesignSystemElement, NonDesignSystemElement } from '../types';
 
-// 디자인 시스템 요소인지 확인하는 함수
-export function isDesignSystemElement(node: SceneNode): boolean {
-  // 💙가 포함된 요소 중 컴포넌트 인스턴스만 디자인 시스템 요소로 판단
+// 디자인 시스템 컴포넌트인지 확인하는 함수
+export function isDesignSystemElement(node: SceneNode) {
+  // 💙가 포함된 요소 중 컴포넌트 인스턴스만 디자인 시스템 컴포넌트로 판단
   return node.name.startsWith('💙') && node.type === 'INSTANCE';
 }
 
 // 커버리지 계산에서 제외할 요소인지 확인하는 함수
-export function shouldExcludeFromCoverage(node: SceneNode): boolean {
+export function shouldExcludeFromCoverage(node: SceneNode) {
   // 컴포넌트 인스턴스는 타입에 관계없이 포함
   if (node.type === 'INSTANCE') {
     return false;
@@ -31,11 +31,11 @@ export function shouldExcludeFromCoverage(node: SceneNode): boolean {
   return false;
 }
 
+// 좌표 타입 정의
+type Position = { x: number; y: number };
+
 // 프레임을 기준으로 한 절대 좌표를 계산하는 함수
-export function getAbsolutePosition(
-  node: SceneNode,
-  baseFrame: FrameNode,
-): { x: number; y: number } {
+export function getAbsolutePosition(node: SceneNode, baseFrame: FrameNode): Position {
   let absoluteX = 0;
   let absoluteY = 0;
 
@@ -64,7 +64,7 @@ export function getAbsolutePosition(
   return { x: absoluteX, y: absoluteY };
 }
 
-// 디자인 시스템 요소 정보를 추출하는 함수
+// 디자인 시스템 컴포넌트 정보를 추출하는 함수
 export function extractDesignSystemElement(
   node: SceneNode,
   baseFrame: FrameNode,
@@ -82,7 +82,7 @@ export function extractDesignSystemElement(
   };
 }
 
-// 디자인 시스템 요소의 자식들을 추출하는 함수
+// 디자인 시스템 컴포넌트의 자식들을 추출하는 함수
 export function extractDesignSystemChildren(
   node: SceneNode,
   baseFrame: FrameNode,
@@ -93,7 +93,7 @@ export function extractDesignSystemChildren(
   return undefined;
 }
 
-// 비디자인 시스템 요소 정보를 추출하는 함수
+// 비디자인 시스템 컴포넌트 정보를 추출하는 함수
 export function extractNonDesignSystemElement(
   node: SceneNode,
   baseFrame: FrameNode,

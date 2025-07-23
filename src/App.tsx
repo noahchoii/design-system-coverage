@@ -141,7 +141,7 @@ function App() {
               </div>
 
               <div className="flex items-center justify-between border-gray-100 border-b py-2">
-                <span className="text-gray-600 text-sm">디자인 시스템 요소 수</span>
+                <span className="text-gray-600 text-sm">디자인 시스템 컴포넌트 수</span>
                 <span className="font-semibold text-gray-900 text-sm">
                   {coverageData.designSystemElementCount}개
                 </span>
@@ -165,7 +165,7 @@ function App() {
             <div className="mb-4 border-gray-200 border-t pt-4">
               <div className="mb-2 flex items-center text-gray-600 text-xs">
                 <div className="mr-2 h-4 w-4 rounded-sm bg-blue-600 opacity-70" />
-                <span>디자인 시스템 요소 (💙)</span>
+                <span>디자인 시스템 컴포넌트 (💙)</span>
               </div>
               <div className="flex items-center text-gray-600 text-xs">
                 <div className="mr-2 h-4 w-4 rounded-sm bg-red-400 opacity-70" />
@@ -195,7 +195,7 @@ function App() {
 
             <div className="rounded-md border-blue-600 border-l-4 bg-gray-50 p-4">
               <p className="m-0 text-gray-700 text-xs leading-relaxed">
-                <strong>💙</strong>로 시작하는 컴포넌트 이름은 디자인 시스템 요소로 간주됩니다.
+                <strong>💙</strong>로 시작하는 컴포넌트 이름은 디자인 시스템 컴포넌트로 간주됩니다.
                 <br />
                 <br />
                 <strong>Coverage:</strong> 텍스트, 이미지, 프레임을 제외한 실제 UI 요소들 중 디자인

@@ -24,7 +24,7 @@ export interface FrameInfo {
   y: number;
 }
 
-// 디자인 시스템 요소 정보
+// 디자인 시스템 컴포넌트 정보
 export interface DesignSystemElement {
   id: string;
   name: string;
@@ -35,7 +35,7 @@ export interface DesignSystemElement {
   children?: DesignSystemElement[];
 }
 
-// 비디자인 시스템 요소 정보
+// 비디자인 시스템 컴포넌트 정보
 export interface NonDesignSystemElement {
   id: string;
   name: string;
