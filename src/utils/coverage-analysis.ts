@@ -18,7 +18,11 @@ interface NodeAnalysisResult {
 }
 
 // 재귀적으로 디자인 시스템 요소들을 찾는 함수
-export function analyzeNode(node: SceneNode, baseFrame: FrameNode): NodeAnalysisResult {
+export function analyzeNode(
+  node: SceneNode,
+  baseFrame: FrameNode,
+  isInNonDesignSystemFrame = false,
+): NodeAnalysisResult {
   const result: NodeAnalysisResult = {
     designSystemElements: [],
     nonDesignSystemElements: [],
@@ -27,8 +31,14 @@ export function analyzeNode(node: SceneNode, baseFrame: FrameNode): NodeAnalysis
     nonDesignSystemElementCount: 0,
   };
 
+  // visible이 false인 요소는 분석에서 제외
+  if ('visible' in node && node.visible === false) {
+    return result;
+  }
+
   // 현재 노드가 디자인 시스템 요소인지 확인
-  if (isDesignSystemElement(node)) {
+  // 💙가 포함된 프레임 내부에 있는 경우 무조건 디자인 시스템이 아닌 것으로 처리
+  if (isDesignSystemElement(node) && !isInNonDesignSystemFrame) {
     const element = extractDesignSystemElement(node, baseFrame);
     result.designSystemElements.push(element);
 
@@ -51,9 +61,12 @@ export function analyzeNode(node: SceneNode, baseFrame: FrameNode): NodeAnalysis
       result.nonDesignSystemElements.push(element);
       // Frame은 카운팅하지 않음 (자식 요소들만 카운팅)
 
+      // 💙가 포함된 프레임인지 확인
+      const isNonDesignSystemFrame = node.name.startsWith('💙') || isInNonDesignSystemFrame;
+
       // 자식들을 재귀적으로 분석
       for (const child of node.children) {
-        const childAnalysis = analyzeNode(child, baseFrame);
+        const childAnalysis = analyzeNode(child, baseFrame, isNonDesignSystemFrame);
 
         // 결과 병합
         result.designSystemElements.push(...childAnalysis.designSystemElements);
@@ -81,7 +94,7 @@ export function analyzeNode(node: SceneNode, baseFrame: FrameNode): NodeAnalysis
 
     // 자식이 있는 경우 자식들을 재귀적으로 분석
     for (const child of node.children) {
-      const childAnalysis = analyzeNode(child, baseFrame);
+      const childAnalysis = analyzeNode(child, baseFrame, isInNonDesignSystemFrame);
 
       // 결과 병합
       result.designSystemElements.push(...childAnalysis.designSystemElements);

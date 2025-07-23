@@ -2,7 +2,8 @@ import type { DesignSystemElement, NonDesignSystemElement } from '../types';
 
 // 디자인 시스템 요소인지 확인하는 함수
 export function isDesignSystemElement(node: SceneNode): boolean {
-  return node.name.startsWith('💙');
+  // 💙가 포함된 요소 중 컴포넌트 인스턴스만 디자인 시스템 요소로 판단
+  return node.name.startsWith('💙') && node.type === 'INSTANCE';
 }
 
 // 커버리지 계산에서 제외할 요소인지 확인하는 함수
